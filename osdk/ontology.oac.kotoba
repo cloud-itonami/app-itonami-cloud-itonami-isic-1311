@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-1311
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.textilespinningops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-1311")
+  (:iri-base "https://itonami.cloud/ns/textile-spinning-ops#")
+
+  (class :textile-spinning-ops/FibreLot
+    (:extends [:kotoba/Resource])
+    (:implements [:textile-spinning-ops/DomainGovernedArtifact])
+    (:primary-key :textile-spinning-ops/entityId)
+    (:required [:textile-spinning-ops/entityId :textile-spinning-ops/originRegion :textile-spinning-ops/fibreType :textile-spinning-ops/weightKg :textile-spinning-ops/intakeTimestamp :textile-spinning-ops/isCertified])
+    (:invariant "Every FibreLot must have a non-null originRegion and weightKg > 0 at creation time; certification status is immutable after intake.")
+    (:meaning "governed-entry-point"))
+
+  (class :textile-spinning-ops/BlendSpecification
+    (:extends [:kotoba/Resource])
+    (:implements [:textile-spinning-ops/DomainGovernedArtifact])
+    (:primary-key :textile-spinning-ops/entityId)
+    (:required [:textile-spinning-ops/entityId :textile-spinning-ops/blendRatioPercent :textile-spinning-ops/yarnCount :textile-spinning-ops/twistPerMeter :textile-spinning-ops/draftedAt :textile-spinning-ops/isApproved])
+    (:invariant "A BlendSpecification cannot transition to isApproved=true without a corresponding GovernorApproval record with decision='approved'.")
+    (:meaning "governor-gated-specification"))
+
+  (class :textile-spinning-ops/QualityInspection
+    (:extends [:kotoba/Resource])
+    (:implements [:textile-spinning-ops/DomainGovernedArtifact])
+    (:primary-key :textile-spinning-ops/entityId)
+    (:required [:textile-spinning-ops/entityId :textile-spinning-ops/scheduledDate :textile-spinning-ops/completedDate :textile-spinning-ops/defectRatePercent :textile-spinning-ops/inspectionResult :textile-spinning-ops/inspectorId])
+    (:invariant "A SpinningBatch must have completedAt=null while startedAt is non-null; once completedAt is set, no further property mutations are permitted")
+    (:meaning "state-machine"))
+
+  (class :textile-spinning-ops/MaterialTraceabilityRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:textile-spinning-ops/DomainGovernedArtifact])
+    (:primary-key :textile-spinning-ops/entityId)
+    (:required [:textile-spinning-ops/entityId :textile-spinning-ops/batchId :textile-spinning-ops/sourceLotIds :textile-spinning-ops/processingChain :textile-spinning-ops/ledgerHash :textile-spinning-ops/recordedAt])
+    (:invariant "A MaterialTraceabilityRecord is append-only; once recordedAt is set, the record is immutable and its ledgerHash must match the stored value.")
+    (:meaning "audit-ledger-constraint"))
+
+  (class :textile-spinning-ops/SpinningBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:textile-spinning-ops/DomainGovernedArtifact])
+    (:primary-key :textile-spinning-ops/entityId)
+    (:required [:textile-spinning-ops/entityId :textile-spinning-ops/batchCode :textile-spinning-ops/outputWeightKg :textile-spinning-ops/startedAt :textile-spinning-ops/completedAt :textile-spinning-ops/isRoboticsEnabled])
+    (:invariant "A QualityInspection's completedDate must be >= scheduledDate; inspectionResult must be null until completedDate is non-null.")
+    (:meaning "temporal-ordering"))
+
+  (class :textile-spinning-ops/GovernorApproval
+    (:extends [:kotoba/Resource])
+    (:implements [:textile-spinning-ops/DomainGovernedArtifact])
+    (:primary-key :textile-spinning-ops/entityId)
+    (:required [:textile-spinning-ops/entityId :textile-spinning-ops/targetActionType :textile-spinning-ops/decision :textile-spinning-ops/rationale :textile-spinning-ops/decidedAt :textile-spinning-ops/governorId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An approval or rejection decision issued by the textile-spinning-governor for a specific operational action."))
+
+  (relation :textile-spinning-ops/fibreLotContainsBlendSpec
+    (:from :textile-spinning-ops/FibreLot)
+    (:to :textile-spinning-ops/BlendSpecification)
+    (:foreign-key :textile-spinning-ops/entityId))
+
+  (relation :textile-spinning-ops/spinningBatchUsesBlendSpec
+    (:from :textile-spinning-ops/SpinningBatch)
+    (:to :textile-spinning-ops/BlendSpecification)
+    (:foreign-key :textile-spinning-ops/entityId))
+
+  (relation :textile-spinning-ops/spinningBatchHasInspection
+    (:from :textile-spinning-ops/SpinningBatch)
+    (:to :textile-spinning-ops/QualityInspection)
+    (:foreign-key :textile-spinning-ops/entityId))
+
+  (relation :textile-spinning-ops/spinningBatchHasTraceability
+    (:from :textile-spinning-ops/SpinningBatch)
+    (:to :textile-spinning-ops/MaterialTraceabilityRecord)
+    (:foreign-key :textile-spinning-ops/entityId))
+
+  (relation :textile-spinning-ops/governorApprovalGatesAction
+    (:from :textile-spinning-ops/GovernorApproval)
+    (:to :textile-spinning-ops/SpinningBatch)
+    (:foreign-key :textile-spinning-ops/entityId))
+
+  (action :textile-spinning-ops/register-fibre-lot
+    (:target :textile-spinning-ops/FibreLot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a new raw fibre lot at intake, recording origin, weight, fibre type, and certification status."))
+
+  (action :textile-spinning-ops/draft-blend-specification
+    (:target :textile-spinning-ops/BlendSpecification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new blend and count specification with fibre ratios, yarn count, and twist parameters."))
+
+  (action :textile-spinning-ops/schedule-quality-inspection
+    (:target :textile-spinning-ops/QualityInspection)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Schedule a quality inspection for a spinning batch, assigning an inspector and target date."))
+
+  (action :textile-spinning-ops/complete-quality-inspection
+    (:target :textile-spinning-ops/QualityInspection)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record the completion of an inspection with defect rate and pass/fail result."))
+
+  (action :textile-spinning-ops/commit-traceability-record
+    (:target :textile-spinning-ops/MaterialTraceabilityRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Write an immutable audit-ledger entry linking a finished batch to its source fibre lots and processing chain."))
+
+  (action :textile-spinning-ops/approve-spinning-batch
+    (:target :textile-spinning-ops/SpinningBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a spinning batch for governor approval before production commencement."))
+
+)
