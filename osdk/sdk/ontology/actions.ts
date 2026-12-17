@@ -1,6 +1,3 @@
-export { approveSpinningBatch } from './actions/approveSpinningBatch.js';
-export { commitTraceabilityRecord } from './actions/commitTraceabilityRecord.js';
-export { completeQualityInspection } from './actions/completeQualityInspection.js';
-export { draftBlendSpecification } from './actions/draftBlendSpecification.js';
-export { registerFibreLot } from './actions/registerFibreLot.js';
-export { scheduleQualityInspection } from './actions/scheduleQualityInspection.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

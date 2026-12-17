@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SpinningBatch } from './SpinningBatch.js';
+import type { Isic1311SchemeEntry } from './Isic1311SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MaterialTraceabilityRecord {
+export namespace Isic1311Receipt {
   export type PropertyKeys =
-    | 'batchId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'ledgerHash'
-    | 'processingChain'
-    | 'recordedAt'
-    | 'sourceLotIds'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly spinningBatch: $SingleLinkAccessor<SpinningBatch>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1311SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace MaterialTraceabilityRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +70,39 @@ export namespace MaterialTraceabilityRecord {
     /**
      *   property status: active
      *
-     *   display name: 'LedgerHash'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ledgerHash: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProcessingChain'
+     *   display name: 'ReceiptId'
      */
-    readonly processingChain: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RecordedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recordedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceLotIds'
+     *   display name: 'RootCid'
      */
-    readonly sourceLotIds: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace MaterialTraceabilityRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MaterialTraceabilityRecord, MaterialTraceabilityRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1311Receipt, Isic1311Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MaterialTraceabilityRecord.Props = keyof MaterialTraceabilityRecord.Props,
-  > = $Osdk.Instance<MaterialTraceabilityRecord, OPTIONS, K>;
+    K extends keyof Isic1311Receipt.Props = keyof Isic1311Receipt.Props,
+  > = $Osdk.Instance<Isic1311Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MaterialTraceabilityRecord.Props = keyof MaterialTraceabilityRecord.Props,
+    K extends keyof Isic1311Receipt.Props = keyof Isic1311Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MaterialTraceabilityRecord extends $ObjectTypeDefinition {
+export interface Isic1311Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MaterialTraceabilityRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic1311Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MaterialTraceabilityRecord.ObjectSet;
-    props: MaterialTraceabilityRecord.Props;
-    linksType: MaterialTraceabilityRecord.Links;
-    strictProps: MaterialTraceabilityRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'MaterialTraceabilityRecord';
-    description: 'An immutable audit-ledger entry linking a finished yarn batch back to its source fibre lots and processing steps.';
-    displayName: 'Material Traceability Record';
+    objectSet: Isic1311Receipt.ObjectSet;
+    props: Isic1311Receipt.Props;
+    linksType: Isic1311Receipt.Links;
+    strictProps: Isic1311Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic1311Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-1311.';
+    displayName: 'ISIC-1311 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface MaterialTraceabilityRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      spinningBatch: $ObjectMetadata.Link<SpinningBatch, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic1311SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface MaterialTraceabilityRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +205,39 @@ export interface MaterialTraceabilityRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LedgerHash'
+       *   display name: 'OntologyVerificationState'
        */
-      ledgerHash: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProcessingChain'
+       *   display name: 'ReceiptId'
        */
-      processingChain: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceLotIds'
+       *   display name: 'RootCid'
        */
-      sourceLotIds: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface MaterialTraceabilityRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.MaterialTraceabilityRecord';
+    rid: 'ri.Isic1311Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MaterialTraceabilityRecord = {
+export const Isic1311Receipt = {
   type: 'object',
-  apiName: 'MaterialTraceabilityRecord',
+  apiName: 'Isic1311Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MaterialTraceabilityRecord',
+    rid: 'ri.Isic1311Receipt',
   },
-} satisfies MaterialTraceabilityRecord & { internalDoNotUseMetadata: { rid: string } } as MaterialTraceabilityRecord;
+} satisfies Isic1311Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic1311Receipt;
