@@ -1,23 +1,16 @@
-export {
-  approveSpinningBatch,
-  commitTraceabilityRecord,
-  completeQualityInspection,
-  draftBlendSpecification,
-  registerFibreLot,
-  scheduleQualityInspection,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  BlendSpecification,
-  FibreLot,
-  GovernorApproval,
-  MaterialTraceabilityRecord,
-  QualityInspection,
-  SpinningBatch,
+  RepositoryAnchor,
+  Isic1311ConceptNode,
+  Isic1311CrosswalkEdge,
+  Isic1311Receipt,
+  Isic1311SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

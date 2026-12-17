@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BlendSpecification } from './BlendSpecification.js';
-import type { QualityInspection } from './QualityInspection.js';
-import type { MaterialTraceabilityRecord } from './MaterialTraceabilityRecord.js';
-import type { GovernorApproval } from './GovernorApproval.js';
+import type { Isic1311ConceptNode } from './Isic1311ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,41 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SpinningBatch {
+export namespace Isic1311CrosswalkEdge {
   export type PropertyKeys =
-    | 'batchCode'
-    | 'completedAt'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRoboticsEnabled'
-    | 'outputWeightKg'
-    | 'startedAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly blendSpecifications: BlendSpecification.ObjectSet;
-    readonly governorApprovals: $SingleLinkAccessor<GovernorApproval>;
-    readonly qualityInspections: QualityInspection.ObjectSet;
-    readonly traceabilityRecords: MaterialTraceabilityRecord.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic1311ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'ConceptNodeId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,15 +58,15 @@ export namespace SpinningBatch {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -86,21 +82,33 @@ export namespace SpinningBatch {
     /**
      *   property status: active
      *
-     *   display name: 'IsRoboticsEnabled'
+     *   display name: 'MappingRelation'
      */
-    readonly isRoboticsEnabled: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OutputWeightKg'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly outputWeightKg: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,35 +124,35 @@ export namespace SpinningBatch {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SpinningBatch, SpinningBatch.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1311CrosswalkEdge, Isic1311CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SpinningBatch.Props = keyof SpinningBatch.Props,
-  > = $Osdk.Instance<SpinningBatch, OPTIONS, K>;
+    K extends keyof Isic1311CrosswalkEdge.Props = keyof Isic1311CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic1311CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SpinningBatch.Props = keyof SpinningBatch.Props,
+    K extends keyof Isic1311CrosswalkEdge.Props = keyof Isic1311CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SpinningBatch extends $ObjectTypeDefinition {
+export interface Isic1311CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SpinningBatch';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic1311CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SpinningBatch.ObjectSet;
-    props: SpinningBatch.Props;
-    linksType: SpinningBatch.Links;
-    strictProps: SpinningBatch.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SpinningBatch';
-    description: 'A production batch of yarn produced under a specific blend specification, tracked through the spinning lifecycle.';
-    displayName: 'Spinning Batch';
+    objectSet: Isic1311CrosswalkEdge.ObjectSet;
+    props: Isic1311CrosswalkEdge.Props;
+    linksType: Isic1311CrosswalkEdge.Links;
+    strictProps: Isic1311CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic1311CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-1311 concepts to external registries.';
+    displayName: 'ISIC-1311 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -152,33 +160,30 @@ export interface SpinningBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      blendSpecifications: $ObjectMetadata.Link<BlendSpecification, true>;
-      governorApprovals: $ObjectMetadata.Link<GovernorApproval, false>;
-      qualityInspections: $ObjectMetadata.Link<QualityInspection, true>;
-      traceabilityRecords: $ObjectMetadata.Link<MaterialTraceabilityRecord, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic1311ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchCode'
+       *   display name: 'CanonicalTargetId'
        */
-      batchCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'ConceptNodeId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,15 +193,15 @@ export interface SpinningBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,21 +217,33 @@ export interface SpinningBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRoboticsEnabled'
+       *   display name: 'MappingRelation'
        */
-      isRoboticsEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OutputWeightKg'
+       *   display name: 'OntologyVerificationState'
        */
-      outputWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,21 +257,21 @@ export interface SpinningBatch extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SpinningBatch';
+    rid: 'ri.Isic1311CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SpinningBatch = {
+export const Isic1311CrosswalkEdge = {
   type: 'object',
-  apiName: 'SpinningBatch',
+  apiName: 'Isic1311CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SpinningBatch',
+    rid: 'ri.Isic1311CrosswalkEdge',
   },
-} satisfies SpinningBatch & { internalDoNotUseMetadata: { rid: string } } as SpinningBatch;
+} satisfies Isic1311CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic1311CrosswalkEdge;

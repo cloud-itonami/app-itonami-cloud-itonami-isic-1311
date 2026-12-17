@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-1311" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-131-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.textilespinningops" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic1311" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic1311" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Community Textile Spinning" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC 1311 fibre preparation and spinning operations, covering fibre lots, blend specifications, quality inspections, and material traceability within the reverse-toposort Wave 3 rollout." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/textile-spinning-ops-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-1311 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-1311: cloud-itonami-isic-1311" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic1311ToRepositoryAnchor",
+    "fromObject": "Isic1311SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic1311ToCanonicalParent",
+    "fromObject": "Isic1311SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-1311-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "FibreLot": "entityId",
-  "BlendSpecification": "entityId",
-  "QualityInspection": "entityId",
-  "MaterialTraceabilityRecord": "entityId",
-  "SpinningBatch": "entityId",
-  "GovernorApproval": "entityId"
+  "Isic1311SchemeEntry": "schemeEntryId",
+  "Isic1311ConceptNode": "conceptNodeId",
+  "Isic1311CrosswalkEdge": "crosswalkEdgeId",
+  "Isic1311Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-fibre-lot": {
-    "objectType": "FibreLot",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic1311SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "draft-blend-specification": {
-    "objectType": "BlendSpecification",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic1311ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "schedule-quality-inspection": {
-    "objectType": "QualityInspection",
-    "primaryKey": "entityId"
-  },
-  "complete-quality-inspection": {
-    "objectType": "QualityInspection",
-    "primaryKey": "entityId"
-  },
-  "commit-traceability-record": {
-    "objectType": "MaterialTraceabilityRecord",
-    "primaryKey": "entityId"
-  },
-  "approve-spinning-batch": {
-    "objectType": "SpinningBatch",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic1311CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
